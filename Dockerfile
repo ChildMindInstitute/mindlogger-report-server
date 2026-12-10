@@ -6,9 +6,7 @@ RUN apk update && \
   apk add --no-cache \
   # healthcheck
   curl \
-  # MuhammaraJS deps
-  g++ make py3-pip \
-  # PUPPETEER deps
+  # puppeteer deps
   chromium msttcorefonts-installer font-noto fontconfig freetype ttf-dejavu ttf-droid ttf-freefont ttf-liberation \
   && rm -rf /var/cache/apk/* /tmp/*
 

@@ -46,7 +46,6 @@
     "markdown-it-sup": "^2.0.0",
     "markdown-it-task-lists": "^2.1.1",
     "mime-types": "^2.1.35",
-    "muhammara": "^6.0.5",
     "path-to-regexp": "^0.1.12",
     "pdf-lib": "^1.17.1",
     "puppeteer": "^25.10.0",
