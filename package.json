@@ -81,5 +81,10 @@
     "markdown-it": "$markdown-it",
     "tar": ">=7.5.16 <8.0.0",
     "socks": ">=2.8.9"
+  },
+  "allowScripts": {
+    "@muhammara/native": true,
+    "sqlite3": true,
+    "puppeteer": true
   }
 }
