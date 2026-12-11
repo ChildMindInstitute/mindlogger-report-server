@@ -4,7 +4,7 @@
   "description": "",
   "private": true,
   "engines": {
-    "node": "24.x"
+    "node": "26.x"
   },
   "main": "index.js",
   "scripts": {
@@ -12,7 +12,7 @@
     "start": "tsc && node ./dist/src/app.js 2>&1",
     "start-dd": "tsc && DD_TRACE_ENABLED=true node ./dist/src/app.js",
     "dev": "nodemon",
-    "test": "npx --experimental-vm-modules jest -- --testPathIgnorePatterns=./dist/",
+    "test": "jest --testPathIgnorePatterns=./dist/",
     "lint": "eslint \"{src,apps,libs,tests}/**/*.{ts,js}\"",
     "lint:fix": "eslint \"{src,apps,libs,tests}/**/*.{ts,js}\" --fix",
     "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\""
@@ -62,7 +62,7 @@
     "@types/markdown-it-emoji": "^3.0.1",
     "@types/markdown-it-footnote": "^3.0.0",
     "@types/mime-types": "^2.1.1",
-    "@types/node": "^24.19.5",
+    "@types/node": "^26.6.12",
     "@typescript-eslint/eslint-plugin": "^8.51.0",
     "@typescript-eslint/parser": "^8.51.0",
     "eslint": "^9.39.2",
@@ -81,5 +81,10 @@
     "markdown-it": "$markdown-it",
     "tar": ">=7.5.16 <8.0.0",
     "socks": ">=2.8.9"
+  },
+  "allowScripts": {
+    "@muhammara/native": true,
+    "sqlite3": true,
+    "puppeteer": true
   }
 }

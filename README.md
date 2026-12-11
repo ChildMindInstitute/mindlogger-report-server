@@ -4,7 +4,7 @@ Server for MindLogger PDF reports
 
 ## Requirements
 
-- Node >= 24
+- Node >= 26
 
 ## Installation
 
