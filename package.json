@@ -21,8 +21,8 @@
   "license": "ISC",
   "dependencies": {
     "@aws-sdk/client-kms": "^3.670.0",
+    "@muhammara/native": "^7.4.0",
     "cors": "^2.8.5",
-    "cross-spawn": "^7.0.6",
     "date-fns": "^4.1.0",
     "date-fns-tz": "^3.2.0",
     "dd-trace": "^6.3.0",
@@ -45,12 +45,9 @@
     "markdown-it-sup": "^2.0.0",
     "markdown-it-task-lists": "^2.1.1",
     "mime-types": "^2.1.35",
-    "muhammara": "^6.0.5",
-    "path-to-regexp": "^0.1.12",
     "pdf-lib": "^1.17.1",
     "puppeteer": "^25.10.0",
     "sqlite3": "^5.0.9",
-    "tar-fs": "^3.0.8",
     "uuid": "^14.0.0",
     "winston": "^3.17.0"
   },
@@ -65,14 +62,11 @@
     "@types/markdown-it-emoji": "^3.0.1",
     "@types/markdown-it-footnote": "^3.0.0",
     "@types/mime-types": "^2.1.1",
-    "@types/node": "^22.7.5",
-    "@types/sqlite3": "^3.1.8",
-    "@types/uuid": "^10.0.0",
+    "@types/node": "^24.19.5",
     "@typescript-eslint/eslint-plugin": "^8.51.0",
     "@typescript-eslint/parser": "^8.51.0",
     "eslint": "^9.39.2",
     "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-prettier": "^5.5.4",
     "eslint-plugin-unused-imports": "^4.3.0",
     "globals": "^16.5.0",
@@ -85,7 +79,7 @@
   "overrides": {
     "@tootallnate/once": ">=3.0.1",
     "markdown-it": "$markdown-it",
-    "tar": ">=7.5.16",
+    "tar": ">=7.5.16 <8.0.0",
     "socks": ">=2.8.9"
   }
 }
