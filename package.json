@@ -12,7 +12,7 @@
     "start": "tsc && node ./dist/src/app.js 2>&1",
     "start-dd": "tsc && DD_TRACE_ENABLED=true node ./dist/src/app.js",
     "dev": "nodemon",
-    "test": "npx --experimental-vm-modules jest -- --testPathIgnorePatterns=./dist/",
+    "test": "jest --testPathIgnorePatterns=./dist/",
     "lint": "eslint \"{src,apps,libs,tests}/**/*.{ts,js}\"",
     "lint:fix": "eslint \"{src,apps,libs,tests}/**/*.{ts,js}\" --fix",
     "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\""
