@@ -10,20 +10,20 @@ Server for MindLogger PDF reports
 
 ### Install dependencies
 
-```
+```sh
 npm install
 ```
 
 fontconfig
 
-```
+```sh
 sudo apt-get install libfontconfig
 sudo yum install fontconfig
 ```
 
 ### Configure environment variables and folders
 
-```
+```sh
 cp env.example .env
 mkdir keys
 mkdir outputs
@@ -47,7 +47,7 @@ Additionally, backward compatibility with existing plaintext passwords is mainta
 
 ### Generate keys and create database
 
-```
+```sh
 cd keys
 openssl genpkey -algorithm rsa -pkeyopt rsa_keygen_bits:4096 -out private.pem
 openssl rsa -in private.pem -pubout -out public
@@ -57,33 +57,40 @@ sqlite3 passwords "VACUUM;"
 After running those commands you will have 3 files:
 
 ```
-ls
-passwords  private.pem	public
+passwords
+private.pem
+public
 ```
 
-The server public key will be in keys/public
+The server public key will be in `keys/public`.
+
+The Docker container user will need permissions to:
+
+- Read `keys/private.pem`
+- Read and write `keys`
+- Read and write `keys/passwords`
 
 ### Start the app
 
-```
+```sh
 npm run start
 ```
 
-open http://localhost:3000
+open <http://localhost:3000>
 
 ## Docker instruction
 
 ### Build the image first
 
-```
+```sh
 docker build -t mindlogger-report-server:latest .
 ```
 
 ### Run the image
 
-This requires Generating keys and creating database in keys folder.
+This depends on `keys` from [Generate keys and create database](#generate-keys-and-create-database).
 
-```
+```sh
 docker run -d \
 -v "./keys:/app/keys" \
 -p "3000:3000" \
@@ -91,11 +98,34 @@ docker run -d \
 mindlogger-report-server:latest
 ```
 
+If admin is run with the Vite dev server consider mapping a different port to avoid conflict, e.g.:
+
+```sh
+docker run -d \
+-v "./keys:/app/keys" \
+-p "8001:3000" \
+--name mindlogger-report-server \
+mindlogger-report-server:latest
+```
+
+If backend is run with Docker on the same local machine consider running report server on the backend's network, e.g.:
+
+```sh
+docker run -d \
+-v "./keys:/app/keys" \
+-p "8001:3000" \
+--network mindlogger-backend-refactor_default \
+--name mindlogger-report-server \
+mindlogger-report-server:latest
+```
+
+Both browser and backend connect to report server, so make sure network and firewall config allows both connections.
+
 ## Troubleshooting
 
 ### Python distutils missing
 
-```shell
+```sh
 # Try:
 pip install setuptools
 # or:
@@ -103,8 +133,10 @@ brew install python-setuptools
 ```
 
 ### npm native modules fail to build
+
 Sometimes a clean install of command line tools is needed on MacOS:
-```shell
+
+```sh
 sudo rm -rf /Library/Developer/CommandLineTools
 xcode-select --install
 ```
