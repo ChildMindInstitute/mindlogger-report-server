@@ -1,8 +1,8 @@
-FROM node:24-alpine3.24
+FROM node:24-alpine3.25
 
 WORKDIR /app
 
-RUN apk update && \
+RUN apk upgrade --no-cache && \
   apk add --no-cache \
   # healthcheck
   curl \
