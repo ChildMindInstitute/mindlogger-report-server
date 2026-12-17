@@ -1,7 +1,7 @@
 import fs from 'fs'
 import os from 'os'
 
-import { Recipe as MuhammaraRecipe } from 'muhammara'
+import { Recipe as MuhammaraRecipe } from '@muhammara/native'
 import puppeteer from 'puppeteer'
 import { PDFDocument } from 'pdf-lib'
 import { createDirectoryIfNotExists, getRandomFileName } from './core/helpers'
