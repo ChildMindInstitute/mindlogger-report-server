@@ -18,7 +18,7 @@ permissions:
 
 concurrency:
   cancel-in-progress: true
-  group: report-server-build-prod
+  group: report-server-build-dr
 
 jobs:
   ref:
