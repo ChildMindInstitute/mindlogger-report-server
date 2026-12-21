@@ -2,6 +2,7 @@ import { IActivityItem, IActivityItemOption, IDataMatrixRow, ResponseItem } from
 import {
   Calculator,
   convertMarkdownToHtml,
+  escapeHtml,
   escapeRegExp,
   escapeReplacement,
   isArray,
@@ -200,7 +201,7 @@ export class ItemEntity {
         const optionText = this.reuseResponseOption(option.text, context.items, context.responses)
         optionsHtml += '<div class="option">'
         optionsHtml += `<img class="${type}" src="${icon}" width="15" height="15">`
-        optionsHtml += `<label>${optionText}</label>`
+        optionsHtml += `<label>${escapeHtml(optionText)}</label>`
         optionsHtml += '</div>'
       }
     } else if (this.inputType === 'slider') {
@@ -209,19 +210,19 @@ export class ItemEntity {
       const minLabel = this.json.responseValues?.minLabel ?? ''
       const maxLabel = this.json.responseValues?.maxLabel ?? ''
 
-      const minLabelHtml = `<div class="slider-value">${minLabel}</div>`
-      const maxLabelHtml = `<div class="slider-value">${maxLabel}</div>`
+      const minLabelHtml = `<div class="slider-value">${escapeHtml(minLabel)}</div>`
+      const maxLabelHtml = `<div class="slider-value">${escapeHtml(maxLabel)}</div>`
 
-      optionsHtml += `<div class="option">${minLabelHtml}<input type="range" min="${minValue}" max="${maxValue}" value="${response[0]}">${maxLabelHtml}</div>`
+      optionsHtml += `<div class="option">${minLabelHtml}<input type="range" min="${escapeHtml(minValue)}" max="${escapeHtml(maxValue)}" value="${escapeHtml(response[0])}">${maxLabelHtml}</div>`
     } else if (this.inputType === 'text' || this.inputType === 'numberSelect') {
-      optionsHtml += response[0]
+      optionsHtml += escapeHtml(response[0])
     }
     //additional input
     if (value && isString(value.text)) {
-      optionsHtml += value.text
+      optionsHtml += escapeHtml(value.text)
     }
 
-    return `<div class="item-print-container"><div class="item-print ${type}"><div class="item-name">${this.name}</div><div class="question">${questionHTML}</div><div class="options">${optionsHtml}</div></div></div>`
+    return `<div class="item-print-container"><div class="item-print ${type}"><div class="item-name">${escapeHtml(this.name)}</div><div class="question">${questionHTML}</div><div class="options">${optionsHtml}</div></div></div>`
   }
 
   private reuseResponseOption(optionText: string, items: ItemEntity[], responses: ResponseItem[] | string[]): string {

@@ -1,5 +1,5 @@
 import { ICON_URL } from '../../../core/constants'
-import { isNotEmpty } from '../../../core/helpers'
+import { escapeHtml, isNotEmpty } from '../../../core/helpers'
 import { ActivityResponse, ScoreForSummary } from '../../../core/interfaces'
 import { ActivityEntity } from '../../../models'
 
@@ -47,7 +47,7 @@ export function getSummary(params: Params): string {
       alertsHTML += `
         <div>
           <img class="alert-icon" src="${ICON_URL + 'alert-icon.png'}" width="15" height="15">
-          <span class="alert-message">${alert}</span>
+          <span class="alert-message">${escapeHtml(alert)}</span>
         </div>
       `
     })
@@ -65,7 +65,7 @@ export function getSummary(params: Params): string {
 function buildScoreSummaryHTML(scores: ScoreForSummary[], activityName: string): string {
   return `
     <div class="score-messages">
-      <div class="activity-title">${activityName}</div>
+      <div class="activity-title">${escapeHtml(activityName)}</div>
       <div>
         ${scores
           .map((score) => {
@@ -74,9 +74,9 @@ function buildScoreSummaryHTML(scores: ScoreForSummary[], activityName: string):
                 <img class="score-flag" src="${ICON_URL + 'score-flag.png'}" width="15" height="15"
                   style="${score.flagScore ? '' : 'display: none;'}">
                   <div class="score-label" style="${score.flagScore ? 'font-weight: bold' : ''}">
-                    ${score.prefLabel}
+                    ${escapeHtml(score.prefLabel)}
                   </div>
-                  <div class="score-value">${score.value}</div>
+                  <div class="score-value">${escapeHtml(score.value)}</div>
               </div>
             `
           })
