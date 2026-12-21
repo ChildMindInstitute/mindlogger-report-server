@@ -1,6 +1,20 @@
 import { format, intervalToDuration, isSameDay, addDays } from 'date-fns'
 import { ItemEntity } from '../../../models'
 import { Map } from '../../interfaces'
+import { escapeRegExp } from '../escapeRegExp'
+
+// Nested variables beyond this depth are left unresolved
+const MAX_NESTING_DEPTH = 10
+
+// Escape a substituted value as numeric character references so it reads as
+// plain text in both Markdown and HTML. Nested `[[variable]]` references stay
+// intact so they still resolve on the next pass.
+export function escapeVariableValue(value: string): string {
+  return value
+    .split(/(\[\[.*?]])/)
+    .map((part, index) => (index % 2 ? part : part.replace(/[!-/:-@[-`{-~]/g, (char) => `&#${char.charCodeAt(0)};`)))
+    .join('')
+}
 
 export class MarkdownVariableReplacer {
   private readonly activityItems: ItemEntity[]
@@ -30,7 +44,7 @@ export class MarkdownVariableReplacer {
   private parseBasicSystemVariables = (markdown: string) => {
     return markdown
       .replaceAll(/\[Now]/gi, format(this.now, 'h:mm aa') + ' today (now)')
-      .replaceAll(/\[Nickname]/gi, this.nickName)
+      .replaceAll(/\[Nickname]/gi, () => escapeVariableValue(this.nickName))
       .replaceAll(/\[sys.date]/gi, format(this.now, 'MM/dd/y'))
   }
 
@@ -93,11 +107,11 @@ export class MarkdownVariableReplacer {
   }
 
   private updateMarkdown = (variableName: string, replaceValue: string, markdown: string) => {
-    const reg = new RegExp(`\\[\\[${variableName}\\]\\]`, 'gi')
-    return markdown.replace(reg, replaceValue)
+    const reg = new RegExp(`\\[\\[${escapeRegExp(variableName)}\\]\\]`, 'gi')
+    return markdown.replace(reg, () => escapeVariableValue(replaceValue))
   }
 
-  public process = (markdown: string): string => {
+  public process = (markdown: string, depth = 0): string => {
     const variableNames = this.extractVariables(markdown)
 
     try {
@@ -110,8 +124,8 @@ export class MarkdownVariableReplacer {
     }
 
     const nestingVariableNames = this.extractVariables(markdown)
-    if (nestingVariableNames.length) {
-      return this.process(markdown)
+    if (nestingVariableNames.length && depth < MAX_NESTING_DEPTH) {
+      return this.process(markdown, depth + 1)
     }
 
     return this.parseSystemVariables(markdown)
