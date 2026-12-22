@@ -51,7 +51,7 @@ jobs:
           aws-region: us-east-1
 
       - name: Get secrets by name and by ARN
-        uses: aws-actions/aws-secretsmanager-get-secrets@v2
+        uses: aws-actions/aws-secretsmanager-get-secrets@v4
         with:
           parse-json-secrets: true
           secret-ids: |
