@@ -55,7 +55,7 @@ jobs:
       image-tag: ${{ needs.ref.outputs.target-ref }}
       env-name: prod-dr-us-west-2
     secrets:
-      slack-webhook: ${{ secrets.SLACK_WEBHOOK_DEPLOY_TO_PROD }}
+      slack-webhook: ${{ secrets.SLACK_WEBHOOK_DEPLOY_TO_DR }}
 
   notify:
     name: Notifications
