@@ -1,5 +1,6 @@
 export * from './escapeRegExp'
 export * from './escapeReplacement'
+export * from './escapeHtml'
 export * from './isFloat'
 export * from './patchConditionalInScoreReport'
 export * from './convertMarkdownToHtml'

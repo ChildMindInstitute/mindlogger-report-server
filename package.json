@@ -47,6 +47,7 @@
     "mime-types": "^2.1.35",
     "pdf-lib": "^1.17.1",
     "puppeteer": "^25.10.0",
+    "sanitize-html": "^2.18.2",
     "sqlite3": "^5.0.9",
     "uuid": "^14.0.0",
     "winston": "^3.17.0"
